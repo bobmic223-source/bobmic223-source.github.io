@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why you should give me $10</title>
+<style>
+  * { box-sizing: border-box; }
+  html { background: #fff; color: #000; accent-color: #000; color-scheme: light; }
+  body { margin: 0 auto; max-width: 42rem; padding: 3rem 1.25rem 5rem; font: 1.15rem/1.55 Arial, Helvetica, sans-serif; }
+  h1 { font-size: clamp(2.6rem, 11vw, 5rem); line-height: 1; margin: 0 0 1.5rem; font-weight: 900; letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: 1.7rem; line-height: 1.15; margin: 4rem 0 1rem; font-weight: 900; text-wrap: balance; }
+  p { margin: 0 0 1rem; }
+  b { font-variant-numeric: tabular-nums; }
+  button, input { font: inherit; color: #000; background: #fff; border: 2px solid #000; border-radius: 0; }
+  button { cursor: pointer; padding: .5rem .9rem; min-height: 2.75rem; font-weight: 700; }
+  button:hover, button[aria-pressed=true] { background: #000; color: #fff; }
+  button:disabled { background: #fff; color: #000; border-style: dashed; cursor: default; }
+  :focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+  input[type=number] { width: 4.6rem; padding: .25rem .4rem; min-height: 2.5rem; font-weight: 700; }
+  input[type=text] { width: 100%; padding: .5rem .6rem; min-height: 2.75rem; }
+  input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 1.5rem; height: 1.5rem; margin: 0; flex: none; cursor: pointer; }
+  input[type=checkbox]:checked { background: #000; box-shadow: inset 0 0 0 3px #fff; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; border: 0; margin: 0; cursor: pointer; background: linear-gradient(#000,#000) center/100% 4px no-repeat; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.8rem; height: 1.8rem; background: #000; border: 0; border-radius: 50%; }
+  input[type=range]::-moz-range-thumb { width: 1.8rem; height: 1.8rem; background: #000; border: 0; border-radius: 50%; }
+  .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 0 0 1rem; }
+  .amount { font-size: 1.7rem; font-weight: 900; min-width: 4rem; text-align: center; }
+  .day { height: 2.5rem; border: 2px solid #000; margin: .5rem 0 .3rem; }
+  .day div { height: 100%; background: #000; }
+  .ends { display: flex; justify-content: space-between; font-size: .95rem; margin-bottom: 1rem; }
+  ul { list-style: none; padding: 0; margin: 0 0 1rem; border-top: 2px solid #000; }
+  li { border-bottom: 2px solid #000; }
+  .buy { display: flex; align-items: center; gap: .75rem; padding: .4rem 0; }
+  .buy label { flex: 1; display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; cursor: pointer; }
+  .piles { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid #000; margin-bottom: 1rem; }
+  .piles > div { padding: .75rem; min-height: 11rem; }
+  .piles > div + div { border-left: 2px solid #000; }
+  .piles h3 { margin: 0 0 .6rem; font-size: 1.05rem; }
+  .bills { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .bills button { padding: 0; width: 3.4rem; }
+  #me .bills button { background: #000; color: #fff; }
+  .obj > button { width: 100%; border: 0; text-align: left; padding: .8rem .5rem; display: flex; justify-content: space-between; gap: 1rem; }
+  .obj > div { padding: .8rem .5rem 1rem; }
+  .obj.dropped > button span:first-child { text-decoration: line-through; text-decoration-thickness: 3px; }
+  .drop { display: flex; gap: .75rem; align-items: center; font-weight: 700; min-height: 2.75rem; cursor: pointer; }
+  #paper { border: 4px solid #000; padding: 1.5rem; margin: 1.5rem 0; }
+  #paper h3 { font-size: 1.5rem; margin: 0 0 1rem; line-height: 1.1; font-weight: 900; }
+  canvas { display: block; width: 100%; height: 8rem; border-bottom: 2px solid #000; touch-action: none; cursor: crosshair; }
+  .sig { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; margin-top: .3rem; }
+  .sig span { overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+  @media print {
+    @page { size: letter; margin: .75in; }
+    body { padding: 0; max-width: none; }
+    .noprint { display: none !important; }
+    .day div, #me .bills button { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #paper, .obj, .piles { break-inside: avoid; }
+    h2 { break-after: avoid; margin-top: 2rem; }
+    body.paper > :not(#last), body.paper #last > :not(#paper) { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<noscript><p><b>This page needs JavaScript turned on. The short version: please give me $10.</b></p></noscript>
+
+<header>
+  <h1>Why you should give me <span class="amt">$10</span></h1>
+  <p>Change the numbers in this document until they're true about you. The argument rewrites itself. Then see if you still disagree.</p>
+  <div class="row" role="group" aria-label="Amount I'm asking for">
+    <button id="less" aria-label="Ask for one dollar less">&minus;</button>
+    <span class="amount amt" aria-live="polite">$10</span>
+    <button id="more" aria-label="Ask for one dollar more">+</button>
+    <span id="haggle"></span>
+  </div>
+</header>
+
+<section>
+  <h2>1. It costs you <span class="time"></span></h2>
+  <p>Say you take home <label>$<input id="wage" type="number" min="5" max="200" value="25" inputmode="numeric" aria-label="Dollars you take home per hour"> an hour</label>. Then <span class="amt"></span> is <b class="time"></b> of work. Here's that next to an eight-hour day:</p>
+  <div class="day" aria-hidden="true"><div id="bar"></div></div>
+  <div class="ends"><span>Start of your day</span><span>End</span></div>
+  <input id="wageR" type="range" min="5" max="200" value="25" aria-label="Hourly take-home pay">
+  <p id="wageSay"></p>
+</section>
+
+<section>
+  <h2>2. You already spend it without noticing</h2>
+  <p>Check what you bought this week. The prices are my guesses, so fix them.</p>
+  <ul id="buys"></ul>
+  <p id="buySay" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2>3. It's easier one dollar at a time</h2>
+  <p>Tap a dollar to hand it over. Tap it again to take it back.</p>
+  <div class="piles">
+    <div id="you"><h3>You: <span></span></h3><div class="bills"></div></div>
+    <div id="me"><h3>Me: <span></span></h3><div class="bills"></div></div>
+  </div>
+  <p id="pileSay" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2>4. Go ahead, argue</h2>
+  <p>Open the ones you're thinking. If my answer works, drop the objection.</p>
+  <ul id="objs"></ul>
+  <p id="objSay" aria-live="polite"></p>
+</section>
+
+<section id="last">
+  <h2>5. So, yes or no?</h2>
+  <div class="row" role="group" aria-label="Your decision">
+    <button id="yes" aria-pressed="false">Yes, you get <span class="amt"></span></button>
+    <button id="no" aria-pressed="false">No</button>
+  </div>
+  <p id="wait">Pick one and I'll write it up with your numbers.</p>
+  <p id="nameRow" class="noprint" hidden><label>Your name<input id="name" type="text" maxlength="60" autocomplete="name"></label></p>
+  <div id="paper" hidden>
+    <h3 id="pTitle"></h3>
+    <p id="pBody"></p>
+    <p class="noprint">Sign with your finger or mouse:</p>
+    <canvas id="pad" width="1200" height="256" aria-label="Signature box. Optional; your typed name is enough."></canvas>
+    <div class="sig"><span id="pName"></span><span id="pDate"></span></div>
+  </div>
+  <div id="tools" class="row noprint" hidden>
+    <button id="print">Print it</button>
+    <button id="copy">Copy the text</button>
+    <button id="clear">Clear signature</button>
+  </div>
+  <p id="note" class="noprint" hidden>Nothing you type here is sent or saved. To pay, show this to whoever sent you the link.</p>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const s = { ask: 10, wage: 25, given: 0, decision: null };
+
+const buys = [['Coffee', 5], ['Food delivery', 25], ['A subscription I forgot about', 12], ['Snacks', 6], ['A ride somewhere', 15], ['Something in a game or app', 10]]
+  .map(([name, price]) => ({ name, price, on: false }));
+
+const objs = [
+  ["I don't know you.", () => `Somebody sent you this link. Ask them about me. If nobody can tell you who I am, keep your money.`],
+  ["What's it for?", () => `This page doesn't say, so ask me. What it does say is how much: ${money(s.ask)}, one time.`],
+  ["You could just earn it.", () => `Sure. At your pay that's ${time()} of work. But you're the one with the job we did the math on.`],
+  ["Charity needs it more.", () => `True. If it's one or the other, give it to them. I'm asking for the ${money(s.ask)} after that.`],
+  ["What do I get?", () => `A piece of paper with your own signature on it. It's at the bottom. It's worth nothing, but it prints nicely.`],
+  ["I just don't want to.", () => `I don't have an answer to that one. There's a No button below and it works.`]
+].map(([q, a]) => ({ q, a, dropped: false }));
+
+function time() {
+  const m = Math.max(1, Math.round(s.ask / s.wage * 60)), h = Math.floor(m / 60), r = m % 60;
+  const mins = r + (r === 1 ? ' minute' : ' minutes');
+  return !h ? mins : h + (h === 1 ? ' hour' : ' hours') + (r ? ' and ' + mins : '');
+}
+const week = () => buys.reduce((t, b) => t + (b.on ? b.price : 0), 0);
+function share() {
+  const p = s.ask / (week() * 52) * 100;
+  return p < 0.1 ? 'less than 0.1%' : (p < 10 ? +p.toFixed(1) : Math.round(p)) + '%';
+}
+
+buys.forEach((b, i) => {
+  const box = el('input', { type: 'checkbox', onchange: e => { b.on = e.target.checked; render(); } });
+  const price = el('input', { type: 'number', min: 0, max: 999, value: b.price, inputMode: 'decimal',
+    oninput: e => { const v = parseFloat(e.target.value); if (v >= 0 && v <= 999) { b.price = v; b.on = box.checked = true; render(); } },
+    onblur: e => { e.target.value = b.price; } });
+  price.setAttribute('aria-label', 'Price of: ' + b.name);
+  $('buys').append(el('li', { className: 'buy' }, el('label', {}, box, b.name), el('span', {}, '$', price)));
+});
+
+objs.forEach((o, i) => {
+  const sign = el('span', { textContent: '+' });
+  sign.setAttribute('aria-hidden', 'true');
+  const body = el('div', { hidden: true, id: 'a' + i });
+  const btn = el('button', { onclick() { body.hidden = !body.hidden; sign.textContent = body.hidden ? '+' : '\u2212'; btn.setAttribute('aria-expanded', !body.hidden); } }, el('span', { textContent: o.q }), sign);
+  btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', body.id);
+  o.text = el('p');
+  body.append(o.text, el('label', { className: 'drop' }, el('input', { type: 'checkbox', onchange: e => { o.dropped = e.target.checked; render(); } }), 'OK, I\u2019ll drop that one'));
+  o.li = el('li', { className: 'obj' }, btn, body);
+  $('objs').append(o.li);
+});
+
+function pile(id, n, label, step) {
+  const box = $(id);
+  box.querySelector('span').textContent = money(n);
+  const bills = box.querySelector('.bills');
+  while (bills.children.length > n) bills.lastChild.remove();
+  while (bills.children.length < n) {
+    const b = el('button', { textContent: '$1', onclick() {
+      s.given += step; render();
+      (bills.lastChild || $(id === 'you' ? 'me' : 'you').querySelector('button')).focus({ preventScroll: true });
+    } });
+    b.setAttribute('aria-label', label);
+    bills.append(b);
+  }
+}
+
+function letter() {
+  const yes = s.decision === 'yes', who = $('name').value.trim() || '__________', w = week(), d = objs.filter(o => o.dropped).length;
+  let t = yes ? `I, ${who}, will give ${money(s.ask)} to the person who sent me this page. `
+              : `I, ${who}, read the whole argument and will not be giving anyone ${money(s.ask)}. `;
+  t += yes ? `It will cost me ${time()} of work. ` : `It would have cost me ${time()} of work. `;
+  if (w) t += `I spent ${money(w)} on other things this week. `;
+  if (yes) t += d === objs.length ? 'I have no objections left.' : d ? `I dropped ${d} of ${objs.length} objections and I'm doing it anyway.` : 'I was not talked out of a single objection, and I\u2019m doing it anyway.';
+  else t += d === objs.length ? 'I dropped every objection and still said no.' : d ? `I dropped ${d} of ${objs.length} objections, which was not enough.` : 'My objections stand.';
+  return t;
+}
+
+function render() {
+  s.given = Math.min(s.given, s.ask);
+  document.title = 'Why you should give me ' + money(s.ask);
+  document.querySelectorAll('.amt').forEach(e => e.textContent = money(s.ask));
+  document.querySelectorAll('.time').forEach(e => e.textContent = time());
+  $('less').disabled = s.ask <= 1; $('more').disabled = s.ask >= 20;
+  $('haggle').textContent = s.ask === 1 ? "That's as low as I go." : s.ask < 10 ? 'Fine, we can haggle.' : s.ask === 10 ? 'Too much? Change it.' : s.ask < 20 ? 'Even better.' : "Let's not get carried away.";
+
+  const pct = s.ask / s.wage / 8 * 100;
+  $('bar').style.width = Math.max(pct, 0.5) + '%';
+  $('wageSay').textContent = pct < 2 ? "You can barely see it. That's my point." : pct < 8 ? "You'd be done before your first break." : pct < 20 ? "That's a real piece of your day, so I'd mean the thank you." : "That's a lot of your day. Lower the amount at the top. I won't be offended.";
+
+  const w = week();
+  $('buySay').textContent = w ? `That's ${money(w)} this week. Keep it up and it's ${money(w * 52)} a year. My ${money(s.ask)} would be ${share()} of that.`
+    : `Nothing checked yet. If that's the truth, you're good with money and can spare ${money(s.ask)}.`;
+
+  pile('you', s.ask - s.given, 'Give this dollar', 1);
+  pile('me', s.given, 'Take this dollar back', -1);
+  $('pileSay').textContent = !s.given ? 'Nothing yet. Start with one.' : s.given === s.ask ? "That's all of it. Now do it with real ones." : s.given * 2 < s.ask ? `${money(s.given)} so far, and you're fine.` : `${money(s.ask - s.given)} to go. Stopping now would be weird.`;
+
+  objs.forEach(o => { o.text.textContent = o.a(); o.li.classList.toggle('dropped', o.dropped); });
+  const left = objs.filter(o => !o.dropped).length;
+  $('objSay').textContent = left === objs.length ? `${left} objections standing.` : left ? `${left} of ${objs.length} objections still standing.` : 'No objections left. You know what that means.';
+
+  const on = !!s.decision, yes = s.decision === 'yes';
+  $('yes').setAttribute('aria-pressed', yes); $('no').setAttribute('aria-pressed', on && !yes);
+  $('wait').hidden = on;
+  ['nameRow', 'paper', 'tools', 'note'].forEach(id => $(id).hidden = !on);
+  $('pTitle').textContent = yes ? `I'm giving away ${money(s.ask)}` : `I'm keeping my ${money(s.ask)}`;
+  $('note').textContent = 'Nothing you type here is sent or saved.' + (yes ? ' To pay, show this to whoever sent you the link.' : '');
+  $('pBody').textContent = letter();
+  $('pName').textContent = $('name').value.trim() || 'Signature';
+  $('pDate').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+$('less').onclick = () => { s.ask--; render(); };
+$('more').onclick = () => { s.ask++; render(); };
+$('wage').oninput = e => { const v = +e.target.value; if (v >= 5 && v <= 200) { s.wage = v; $('wageR').value = v; render(); } };
+$('wage').onblur = e => { e.target.value = s.wage; };
+$('wageR').oninput = e => { s.wage = +e.target.value; $('wage').value = s.wage; render(); };
+$('yes').onclick = () => { s.decision = 'yes'; render(); };
+$('no').onclick = () => { s.decision = 'no'; render(); };
+$('name').oninput = render;
+
+const pad = $('pad'), ctx = pad.getContext('2d');
+let last = null;
+const at = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height]; };
+const stroke = p => { ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last = p; };
+pad.onpointerdown = e => { pad.setPointerCapture(e.pointerId); last = at(e); stroke(last); };
+pad.onpointermove = e => { if (last) stroke(at(e)); };
+pad.onpointerup = pad.onpointercancel = () => { last = null; };
+$('clear').onclick = () => ctx.clearRect(0, 0, pad.width, pad.height);
+
+$('print').onclick = () => { document.body.classList.add('paper'); window.print(); };
+window.onafterprint = () => document.body.classList.remove('paper');
+$('copy').onclick = async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(letter()); b.textContent = 'Copied'; }
+  catch { b.textContent = "Couldn't copy"; }
+  setTimeout(() => b.textContent = 'Copy the text', 1500);
+};
+render();
+</script>
+</body>
+</html>
