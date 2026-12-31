@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I need 10 bucks</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #000;
+  }
+  h1 {
+    margin: 0;
+    font: 900 min(11vw, 70vh)/1 Arial, Helvetica, sans-serif;
+    text-align: center;
+    white-space: nowrap;
+  }
+  /* Tall screens: wrap onto two lines so the text can be bigger */
+  @media (orientation: portrait) {
+    h1 {
+      width: min-content;
+      min-width: 5em;
+      font-size: 19vw;
+      white-space: normal;
+    }
+  }
+</style>
+</head>
+<body>
+<h1>I need 10&nbsp;bucks</h1>
+</body>
+</html>
