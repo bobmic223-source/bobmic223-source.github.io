@@ -79,6 +79,19 @@
   #answers { min-height: 3rem; }
   #no { transition: transform .18s; position: relative; z-index: 2; }
 
+  h3.toy { font-size: 1.45rem; line-height: 1.15; font-weight: 900; margin: 3.5rem 0 .6rem; }
+  #plinko { height: 27rem; cursor: pointer; }
+  #piano { display: grid; grid-template-columns: repeat(8, 1fr); height: 12rem; touch-action: none; }
+  #piano button { border: 0; padding: 0 0 .7rem; display: flex; align-items: flex-end; justify-content: center; touch-action: none; font-size: 1rem; transform: none; }
+  #piano button + button { border-left: 2px solid var(--k); }
+  #piano button:hover { background: var(--w); color: var(--k); }
+  #piano button.down { background: var(--k); color: var(--w); }
+  #ball { width: 16rem; height: 16rem; padding: 0; border-radius: 50%; background: #000; border: 2px solid var(--k); display: grid; place-items: center; margin: 0 0 1rem; }
+  #ball span { width: 9.5rem; height: 9.5rem; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; padding: 1.1rem; font-size: 1.1rem; line-height: 1.15; font-weight: 900; text-align: center; }
+  #dominoes { display: flex; align-items: flex-end; justify-content: space-between; height: 11rem; padding: 0 8.2rem 0 1rem; }
+  #dominoes button { width: .8rem; min-width: 0; min-height: 0; height: 7.4rem; padding: 0; background: var(--k); border: 0; transform-origin: 100% 100%; transition: transform .28s cubic-bezier(.6,0,.9,.6); }
+  #face { aspect-ratio: 2.3; height: auto; touch-action: none; cursor: crosshair; }
+
   #paper { border: 4px solid #000; background: #fff; color: #000; padding: 1.5rem; margin: 1.5rem 0; }
   #paper h3 { font-size: 1.5rem; margin: 0 0 1rem; line-height: 1.1; font-weight: 900; }
   #pad { height: 8rem; border-bottom: 2px solid #000; touch-action: none; cursor: crosshair; }
@@ -188,6 +201,35 @@
   <p>You've been on this page for <b id="clock">0 seconds</b> and pressed <b id="taps">0 things</b>. Here's everywhere you've been, with the top of the page on the left:</p>
   <canvas id="map" class="box" role="img" aria-label="A drawing of your path through this page"></canvas>
   <p id="hereSay"></p>
+</section>
+
+<section id="toys">
+  <h2>Bonus: five toys that prove nothing</h2>
+  <p>These aren't reasons. I just had more ideas.</p>
+
+  <h3 class="toy">Drop a dollar</h3>
+  <p>Tap anywhere up top and see who gets it.</p>
+  <canvas id="plinko" class="box drag" role="img" aria-label="A dollar falls through pegs into slots"></canvas>
+  <div class="row"><button id="dropOne">Drop one</button><button id="dropTen">Drop ten</button><span id="plinkoSay" aria-live="polite">Dropped 0.</span></div>
+
+  <h3 class="toy">Play the money piano</h3>
+  <p>Press the keys, or use 1 to 8 on a keyboard. This one makes noise.</p>
+  <div class="box drag" id="piano"></div>
+  <div class="row"><button id="song">Play it for me</button><span id="pianoSay" aria-live="polite"></span></div>
+
+  <h3 class="toy">Ask the ball</h3>
+  <p>Think of a question about money, then tap the ball.</p>
+  <button id="ball" aria-label="Shake the ball"><span id="ballSay" aria-live="polite">Tap me</span></button>
+
+  <h3 class="toy">Knock over ten bucks</h3>
+  <p>Tap any domino.</p>
+  <div class="box" id="dominoes"></div>
+  <div class="row"><button id="setUp">Set them up again</button><span id="domSay" aria-live="polite">Ten standing.</span></div>
+
+  <h3 class="toy">Put your face on the money</h3>
+  <p>Draw yourself in the circle.</p>
+  <canvas id="face" class="box" aria-label="A ten dollar bill you can draw on"></canvas>
+  <div class="row"><button id="saveFace">Save the picture</button><button id="wipeFace">Start over</button><span id="faceSay" aria-live="polite"></span></div>
 </section>
 
 <section id="last">
@@ -635,6 +677,118 @@ function reason(id, onPaper) {
     $('hereSay').textContent = (taps < 5 ? 'You skipped ahead, but you came.' : sec < 60 ? "That's a lot of pressing for someone who isn't interested." : 'People who are going to say no leave sooner than this.') + ' This drawing stays on your screen. Nobody gets a copy.';
   });
   reason('r10', 'I was still here at the end.');
+}
+
+// Bonus toys. None of these count toward the ten dollars.
+
+// Plinko: every slot is mine except one, and that one has a lid on it
+{
+  const c = $('plinko'), R = innerWidth < 500 ? 9 : 11, names = ['ME', 'ME', 'YOU', 'ME', 'ME'], flash = [0, 0, 0, 0, 0];
+  let coins = [], dropped = 0, mine = 0, lidHits = 0;
+  const pegs = (w, h) => { const out = [], cols = w < 330 ? 5 : w < 420 ? 6 : 10, gap = w / cols; for (let r = 0; r < 7; r++) for (let k = 0; k <= cols; k++) { const x = k * gap + (r % 2 ? gap / 2 : 0); if (x <= w) out.push([x, 80 + r * (h - 190) / 6]); } return out; };
+  const drop = x => { if (coins.length < 40) { coins.push({ x, y: -R, vx: rand(-20, 20), vy: 0, age: 0 }); dropped++; tell(); } };
+  const tell = () => { $('plinkoSay').textContent = `Dropped ${dropped}. I got ${mine}. You got 0.` + (lidHits ? ' Your slot has a lid.' : ''); };
+  c.onclick = e => { const r = c.getBoundingClientRect(); drop(Math.min(r.width - R, Math.max(R, e.clientX - r.left))); };
+  $('dropOne').onclick = () => drop(rand(.2, .8) * c.clientWidth);
+  $('dropTen').onclick = () => { for (let i = 0; i < 10; i++) setTimeout(() => drop(rand(.1, .9) * c.clientWidth), i * 140); };
+  loop(c, dt => {
+    const [g, w, h] = fit(c), ps = pegs(w, h), top = h - 58, bw = w / 5;
+    for (let s = 0; s < 3; s++) for (const b of coins) {
+      const d = dt / 3;
+      b.age += d; b.vy += 850 * d; b.x += b.vx * d; b.y += b.vy * d;
+      if (b.x < R) { b.x = R; b.vx = Math.abs(b.vx) * .6; } if (b.x > w - R) { b.x = w - R; b.vx = -Math.abs(b.vx) * .6; }
+      if (b.age < 7) for (const [px, py] of ps) { // a coin that gets stuck stops hitting pegs
+        const dx = b.x - px, dy = b.y - py, l = Math.hypot(dx, dy) || 1, min = R + 5;
+        if (l < min) { const nx = dx / l, ny = dy / l, v = b.vx * nx + b.vy * ny; b.x = px + nx * min; b.y = py + ny * min; if (v < 0) { b.vx -= 1.45 * v * nx - rand(-25, 25); b.vy -= 1.45 * v * ny; if (v < -80) beep(rand(700, 1100), .03, .02); } }
+      }
+      const k = Math.min(4, Math.max(0, Math.floor(b.x / bw)));
+      if (k === 2 && b.y > top - R && !b.gone) { b.y = top - R; b.vy = -rand(170, 260); b.vx = (b.x < w / 2 ? -1 : 1) * rand(110, 200); lidHits++; beep(180, .08); tell(); }
+      else if (b.y > h - 20 && !b.gone) { b.gone = true; mine++; flash[k] = 1; beep(660, .1); tell(); }
+    }
+    coins = coins.filter(b => !b.gone);
+    g.fillStyle = blank(); g.fillRect(0, 0, w, h); g.fillStyle = g.strokeStyle = ink(); g.lineWidth = 3; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (const [x, y] of ps) { g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); }
+    names.forEach((n, k) => {
+      flash[k] = Math.max(0, flash[k] - dt * 4);
+      if (flash[k]) g.fillRect(k * bw, top, bw, h - top);
+      if (k) g.fillRect(k * bw - 1.5, top, 3, h - top);
+      g.fillStyle = flash[k] ? blank() : ink(); g.font = '900 18px Arial, sans-serif'; g.fillText(n, (k + .5) * bw, top + 32); g.fillStyle = ink();
+    });
+    g.fillRect(2 * bw, top, bw, 8);
+    for (const b of coins) { g.fillStyle = ink(); g.beginPath(); g.arc(b.x, b.y, R, 0, 7); g.fill(); g.fillStyle = blank(); g.font = '900 14px Arial, sans-serif'; g.fillText('$', b.x, b.y + 1); }
+  });
+}
+
+// Money piano
+{
+  const notes = [262, 294, 330, 349, 392, 440, 494, 523], keys = [];
+  let played = 0, playing = false;
+  const hit = i => {
+    if (!soundOn) $('sound').click();
+    beep(notes[i], .35, .08); played++;
+    keys[i].classList.add('down'); clearTimeout(keys[i].t); keys[i].t = setTimeout(() => keys[i].classList.remove('down'), 180);
+    if (!playing) $('pianoSay').textContent = played < 10 ? `${count(played, 'note')}. At a dollar each, that's $${played}.` : `$${played} worth of notes. I accept cash.`;
+  };
+  notes.forEach((_, i) => {
+    const k = el('button', { textContent: '$' + (i + 1), onpointerdown: e => { if (k.hasPointerCapture(e.pointerId)) k.releasePointerCapture(e.pointerId); hit(i); }, onpointerenter: e => { if (e.buttons) hit(i); }, onclick: e => { if (!e.detail) hit(i); } });
+    k.setAttribute('aria-label', 'Key ' + (i + 1)); keys.push(k); $('piano').append(k);
+  });
+  addEventListener('keydown', e => {
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input') || !/^[1-8]$/.test(e.key)) return;
+    const r = $('piano').getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) hit(e.key - 1);
+  });
+  $('song').onclick = async () => {
+    if (playing) return;
+    playing = true; $('pianoSay').textContent = 'My best work.';
+    for (const [n, ms] of [[4, 200], [4, 200], [5, 200], [4, 400], [7, 400], [6, 600], [4, 200], [2, 200], [0, 500]]) { hit(n); await new Promise(r => setTimeout(r, ms)); }
+    playing = false; $('pianoSay').textContent = 'That song costs 10 bucks.';
+  };
+}
+
+// The ball always knows
+{
+  const says = ['Yes. Also, 10 bucks.', 'Signs point to your wallet.', 'Ask again with 10 bucks.', 'Give them 10 bucks.', 'Hazy. Money would help.', 'My sources say pay.', 'No. Just kidding. Pay.'];
+  let n = 0, busy = false;
+  $('ball').onclick = async () => {
+    if (busy) return;
+    busy = true; $('ballSay').textContent = '...'; [0, 1, 2, 3].forEach(i => setTimeout(beep, i * 110, 150 + i % 2 * 60, .06));
+    if (!calm) await $('ball').animate([0, -22, 20, -18, 16, -10, 6, 0].map((x, i) => ({ transform: `translate(${x}px,${i % 2 * -8}px) rotate(${x / 2}deg)` })), 650).finished;
+    $('ballSay').textContent = says[n++ % says.length]; beep(600, .15); busy = false;
+  };
+}
+
+// Dominoes fall to the right from whichever one is tapped
+{
+  const all = []; let timers = [];
+  const setUp = () => { timers.forEach(clearTimeout); timers = []; all.forEach(d => { d.down = false; d.style.transitionDelay = '0s'; d.style.transform = ''; }); $('domSay').textContent = 'Ten standing.'; };
+  const knock = i => all.slice(i).filter(d => !d.down).forEach((d, k) => {
+    d.down = true; d.style.transitionDelay = k * .085 + 's'; d.style.transform = `rotate(${d === all[9] ? 90 : 76}deg)`;
+    timers.push(setTimeout(() => { beep(300 + k * 70, .05); const n = all.filter(x => x.down).length; $('domSay').textContent = n === 10 ? '10 bucks down. It was going to fall for me eventually.' : `$${n} down, $${10 - n} still standing.`; }, k * 85 + 200));
+  });
+  for (let i = 0; i < 10; i++) { const d = el('button', { onclick: () => knock(i) }); d.setAttribute('aria-label', 'Domino ' + (i + 1)); all.push(d); $('dominoes').append(d); }
+  $('setUp').onclick = setUp;
+}
+
+// Draw your face on a bill
+{
+  const c = $('face'); let lines = [], cur = null;
+  const paint = () => {
+    const [g, w, h] = fit(c), u = h / 100, K = ink(), W = blank();
+    g.fillStyle = W; g.fillRect(0, 0, w, h); g.strokeStyle = g.fillStyle = K; g.lineWidth = 1.5 * u; g.strokeRect(5 * u, 5 * u, w - 10 * u, h - 10 * u); g.lineWidth = .7 * u; g.strokeRect(8 * u, 8 * u, w - 16 * u, h - 16 * u);
+    g.textBaseline = 'middle'; g.textAlign = 'center'; g.font = `900 ${17 * u}px Arial, sans-serif`;
+    for (const [x, y] of [[23, 21], [w / u - 23, 21], [23, 80], [w / u - 23, 80]]) g.fillText('10', x * u, y * u);
+    g.font = `900 ${8 * u}px Arial, sans-serif`; g.fillText('TEN', 38 * u, 51 * u); g.fillText('BUCKS', w - 38 * u, 51 * u);
+    g.lineWidth = 1.5 * u; g.beginPath(); g.ellipse(w / 2, h / 2, 33 * u, 39 * u, 0, 0, 7); g.stroke();
+    g.lineWidth = 2 * u; g.lineCap = g.lineJoin = 'round';
+    for (const l of lines) { g.beginPath(); l.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x * w, y * h)); if (l.length === 1) g.lineTo(l[0][0] * w + .1, l[0][1] * h); g.stroke(); }
+  };
+  const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  c.onpointerdown = e => { c.setPointerCapture(e.pointerId); lines.push(cur = [at(e)]); paint(); };
+  c.onpointermove = e => { if (cur) { cur.push(at(e)); paint(); } };
+  c.onpointerup = c.onpointercancel = () => { if (cur) $('faceSay').textContent = lines.length < 4 ? 'Looking rich.' : 'Now you know who to give it to. (Me.)'; cur = null; };
+  $('wipeFace').onclick = () => { lines = []; $('faceSay').textContent = ''; paint(); };
+  $('saveFace').onclick = () => c.toBlob(b => { const a = el('a', { href: URL.createObjectURL(b), download: 'my-10-bucks.png' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $('faceSay').textContent = 'Saved. Not legal money.'; });
+  addEventListener('lights', paint); addEventListener('resize', paint); paint();
 }
 
 // The meter, the answer and the paper
