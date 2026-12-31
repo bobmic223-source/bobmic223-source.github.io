@@ -14,3 +14,16 @@ footer { display: flex; justify-content: space-between; gap: 1rem; font-size: 1r
 .bar div { height: 100%; width: 0; background: #000; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: 100%; max-width: 24rem; margin: 0 0 1.2rem; }
 .grid button { min-height: 5.5rem; padding: 0; font-size: 1.5rem; }
+[hidden] { display: none !important; }
+.wrap { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; width: 100%; max-width: 22rem; margin: 0 0 1.2rem; }
+.wrap button { min-height: 0; padding: 0; aspect-ratio: 1; border-radius: 50%; box-shadow: inset -5px -5px 0 #fff, inset -7px -7px 0 #000; }
+.wrap button:hover { background: #fff; }
+.wrap button:disabled { border-style: solid; background: #000; box-shadow: none; transform: scale(.72); }
+.coin { width: 10rem; height: 10rem; border: 5px solid #000; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 1.9rem; margin: 0 0 1.2rem; box-shadow: inset 0 0 0 7px #fff, inset 0 0 0 9px #000; }
+.wheel { position: relative; width: 14rem; height: 14rem; padding: 0; border-width: 5px; border-radius: 50%; touch-action: none; cursor: grab; margin: 0 0 1.2rem; }
+.wheel:hover { background: #fff; color: #000; }
+.wheel::before { content: ""; position: absolute; left: calc(50% - 3px); top: 2rem; height: calc(50% - 2rem); width: 6px; background: #000; }
+.wheel::after { content: ""; position: absolute; left: calc(50% - 1.5rem); top: .5rem; width: 3rem; height: 3rem; border-radius: 50%; background: #000; }
+.huge { font-size: clamp(7rem, 36vw, 13rem); line-height: 1; font-weight: 900; margin: 0; font-variant-numeric: tabular-nums; }
+.arena { position: relative; width: 100%; height: 18rem; border: 3px solid #000; margin: 0 0 1.2rem; overflow: hidden; }
+.arena button { position: absolute; left: 0; top: 0; transition: transform .16s; }
