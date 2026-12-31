@@ -1,7 +1,7 @@
-// Ten pointless steps before the real page. Each one lives one folder deeper.
+// Twelve pointless steps before the real page. Each one lives one folder deeper.
 const toy = document.body.dataset.toy, step = +document.body.dataset.step, main = document.querySelector('main');
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const next = () => { location.href = step === 10 ? '/why/' : ['before/', 'you/', 'say/', 'no/', 'because/', 'i/', 'need/', 'ten/', 'bucks/'][step - 1]; };
+const next = () => { location.href = step === 12 ? '/why/' : ['before/', 'you/', 'say/', 'no/', 'because/', 'i/', 'need/', 'ten/', 'bucks/', 'thank/', 'you/'][step - 1]; };
 const say = el('p'); say.setAttribute('aria-live', 'polite');
 const buzz = ms => navigator.vibrate?.(ms);
 // Remembers when the visitor joined the line, in this tab only.
@@ -69,7 +69,7 @@ if (toy === 'door') { // a heavy door
   const tick = t => {
     const dt = Math.min((t - last) / 1000, .1); last = t;
     p = Math.min(1, Math.max(0, p + (held ? .2 : -.3) * dt)); fill.style.width = p * 100 + '%';
-    const now = p === 1 ? `It's open. That took you ${waited()}.` : !p ? 'Hold the button down until it opens.' : !held ? "Don't let go, it's closing." : p < .5 ? 'Heavy, right?' : p < .85 ? 'Keep pushing.' : 'Almost.';
+    const now = p === 1 ? "It's open. There's more stuff behind it." : !p ? 'Hold the button down until it opens.' : !held ? "Don't let go, it's closing." : p < .5 ? 'Heavy, right?' : p < .85 ? 'Keep pushing.' : 'Almost.';
     if (now !== phase) say.textContent = phase = now;
     p === 1 ? setTimeout(next, 1800) : requestAnimationFrame(tick);
   };
@@ -148,6 +148,109 @@ if (toy === 'chase') { // a button that runs away six times
   say.textContent = 'All you have to do is press Continue.';
   arena.append(go); main.append(arena, say);
   x = (arena.clientWidth - go.offsetWidth) / 2; y = (arena.clientHeight - go.offsetHeight) / 2; place();
+}
+if (toy === 'robot') { // three tests, each one harder
+  const h = document.querySelector('h1'), box = el('div'), shuffle = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+  box.style.width = '100%'; main.append(box, say, go); go.hidden = true;
+  const then = (text, label, f) => { say.textContent = text; go.hidden = false; go.disabled = false; go.textContent = label; go.onclick = () => { go.hidden = true; f(); }; };
+
+  const mark = el('span'), tick = el('button', { className: 'check', onclick() {
+    if (mark.textContent) return;
+    mark.textContent = '?'; buzz(15);
+    then("Hmm. That's exactly what a robot would say.", 'Prove it', money);
+  } }, mark, "I'm not a robot");
+  box.append(tick); say.textContent = 'Just check the box.';
+
+  function money() {
+    h.textContent = 'Test 1 of 3: easy';
+    const cells = shuffle(['$10', '$5', '$20', '$1', 'SOCK', 'CAT', 'FORK', 'TREE', 'HAT']), on = new Set(), grid = el('div', { className: 'grid' });
+    cells.forEach((c, i) => { const b = el('button', { textContent: c, onclick() { on.has(i) ? on.delete(i) : on.add(i); b.setAttribute('aria-pressed', on.has(i)); } }); b.setAttribute('aria-pressed', 'false'); grid.append(b); });
+    box.replaceChildren(grid); say.textContent = 'Tap every square with money in it.';
+    go.hidden = false; go.textContent = 'Check';
+    go.onclick = () => {
+      if (cells.some((c, i) => (c[0] === '$') !== on.has(i))) { say.textContent = 'Not quite. Money has a $ on it.'; return; }
+      go.hidden = true; then('Fine. But a smart robot could do that.', 'Next test', memory);
+    };
+  }
+
+  function memory() {
+    h.textContent = 'Test 2 of 3: harder';
+    const grid = el('div', { className: 'grid memory' }), cells = Array.from({ length: 9 }, (_, i) => { const b = el('button', { onclick: () => press(i) }); b.setAttribute('aria-label', 'Square ' + (i + 1)); grid.append(b); return b; });
+    let order = [], at = 0, misses = 0, open = false;
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const flash = async (i, ms) => { cells[i].classList.add('lit'); buzz(10); await wait(ms); cells[i].classList.remove('lit'); };
+    async function show() {
+      open = false; at = 0; say.textContent = 'Watch.'; order = [];
+      while (order.length < Math.max(4, 6 - misses)) { const n = Math.floor(Math.random() * 9); if (n !== order.at(-1)) order.push(n); }
+      await wait(900);
+      for (const i of order) { await flash(i, 480); await wait(170); }
+      open = true; say.textContent = `Now you. ${order.length} squares, same order.`;
+    }
+    async function press(i) {
+      if (!open) return;
+      flash(i, 160);
+      if (i !== order[at]) { open = false; misses++; say.textContent = misses < 3 ? "Nope. Here's an easier one." : 'Nope. One more time.'; await wait(1300); return show(); }
+      if (++at === order.length) { open = false; then("Good memory. Robots have those too, though.", 'Last test', letters); }
+    }
+    box.replaceChildren(grid); show();
+  }
+
+  function letters() {
+    h.textContent = 'Test 3 of 3: good luck';
+    const c = el('canvas', { className: 'letters' }), input = el('input', { type: 'text', maxLength: 6, autocomplete: 'off', spellcheck: false });
+    c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Six moving letters'); input.setAttribute('aria-label', 'Type the six letters'); input.setAttribute('autocapitalize', 'characters');
+    const form = el('form', {}, input); let code = '', until = 0, misses = 0, done = false;
+    const deal = () => { code = Array.from({ length: 6 }, () => 'ACDEFHJKLMNPRTUVWXY'[Math.floor(Math.random() * 19)]).join(''); until = performance.now() + 20000 + misses * 8000; input.value = ''; };
+    const draw = t => {
+      if (done) return;
+      if (t > until) { misses++; deal(); say.textContent = 'Too slow. New letters.'; }
+      const d = devicePixelRatio || 1, w = c.clientWidth, H = c.clientHeight, g = c.getContext('2d'), wild = Math.max(.25, 1 - misses * .25), s = t / 1000;
+      if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(H * d); }
+      g.setTransform(d, 0, 0, d, 0, 0); g.fillStyle = '#fff'; g.fillRect(0, 0, w, H); g.fillStyle = g.strokeStyle = '#000'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      [...code].forEach((ch, i) => { g.save(); g.translate(w * (i + .7) / 6.4 + Math.sin(s * 1.9 + i * 2) * 7 * wild, H * .46 + Math.sin(s * 2.3 + i * 1.3) * 28 * wild); g.rotate(Math.sin(s * 1.5 + i * 1.7) * .75 * wild); g.font = `900 ${Math.min(50, w / 6.6)}px Arial, sans-serif`; g.fillText(ch, 0, 0); g.restore(); });
+      g.lineWidth = 2; for (let k = 0; k < 4; k++) { g.beginPath(); for (let x = 0; x <= w; x += 8) g[x ? 'lineTo' : 'moveTo'](x, H * (.2 + k * .18) + Math.sin(x / 34 + s * 2 + k * 2) * 12); g.stroke(); }
+      g.fillRect(0, H - 7, w * Math.max(0, (until - t) / (20000 + misses * 8000)), 7);
+      requestAnimationFrame(draw);
+    };
+    const check = () => {
+      if (input.value.trim().toUpperCase() !== code) { misses++; deal(); input.focus(); say.textContent = 'Wrong. New letters, and they calmed down a little.'; return; }
+      done = true; input.disabled = true; then("OK, you're a person. A robot would have quit by now.", 'Finally', next);
+    };
+    form.onsubmit = e => { e.preventDefault(); if (!done) check(); };
+    box.replaceChildren(c, form); deal(); say.textContent = 'Type the letters before the bar runs out.';
+    go.hidden = false; go.textContent = 'Check'; go.onclick = check; requestAnimationFrame(draw);
+  }
+}
+if (toy === 'terms') { // the important words only exist on the printed copy
+  const rules = ['This website is free. Looking at it while holding a # is also free.', "If you give me 10 bucks, I won't spend it on a #. Probably.", 'You may not pay me with a #.', 'Crying on the printer voids the #.', "I'm not responsible for any # you buy after reading this.", 'Changing your mind is allowed, but the # will know.', 'All complaints go to the nearest #.', 'You can share this website with one friend and one #.', 'This paper is worth more than a # and less than 10 bucks.', "None of this is real law. You don't owe me anything, not even a #."];
+  const pool = ['goose', 'pickle', 'trombone', 'waffle', 'cactus', 'noodle', 'walrus', 'button', 'pancake', 'turnip', 'kazoo', 'muffin', 'penguin', 'sock', 'teapot', 'banana'];
+  // Kept for this tab, so a reload after printing still matches the paper.
+  let deal = null;
+  try { deal = JSON.parse(sessionStorage.getItem('terms')); } catch {}
+  if (!deal) { const mix = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]); deal = { words: mix(pool).slice(0, 10), ask: mix([...rules.keys()]).slice(0, 3).sort((a, b) => a - b) }; try { sessionStorage.setItem('terms', JSON.stringify(deal)); } catch {} }
+  const paper = el('section', { id: 'terms' }, el('h2', { textContent: 'Terms and conditions of giving me 10 bucks' }), el('ol', {}, ...rules.map((r, i) => { const [a, b] = r.split('#'), hide = el('span', { className: 'hide' }); hide.setAttribute('role', 'img'); hide.setAttribute('aria-label', 'hidden word'); return el('li', {}, a, el('span', { className: 'word', textContent: deal.words[i] }), hide, b); })), el('p', { className: 'paperonly', textContent: 'I read all ten rules.   Signed: ______________________   Date: ____________' }));
+  const form = el('form', { hidden: true }), other = el('form', { hidden: true }), print = el('button', { type: 'button', textContent: 'Print the terms' }), none = el('button', { type: 'button', textContent: "I don't have a printer" });
+  const finish = text => { form.hidden = other.hidden = true; print.disabled = none.disabled = true; say.textContent = `${text} That all took you ${waited()}.`; go.hidden = false; go.textContent = 'Enter the website'; go.focus(); };
+  const clean = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+
+  const blanks = deal.ask.map(i => { const input = el('input', { type: 'text', autocomplete: 'off', spellcheck: false }); input.setAttribute('autocapitalize', 'none'); form.append(el('label', {}, `Rule ${i + 1}: ${rules[i].replace('#', '_____')}`, input)); return [i, input]; });
+  form.append(el('button', { textContent: 'I read it' }));
+  form.onsubmit = e => {
+    e.preventDefault();
+    const bad = blanks.find(([i, input]) => clean(input.value).replace(/^an? /, '') !== deal.words[i]);
+    if (bad) { say.textContent = `Rule ${bad[0] + 1} is wrong. Go read your paper.`; bad[1].focus(); return; }
+    finish('You really read it.');
+  };
+  print.onclick = () => { form.hidden = false; other.hidden = true; say.textContent = 'Now fill in the blanks from your paper. Saving it as a PDF counts.'; window.print(); };
+
+  const oath = 'I have no printer, but I read every rule I could see, and I still think 10 bucks is a very reasonable thing to ask for.';
+  const typed = el('input', { type: 'text', autocomplete: 'off', spellcheck: false, onpaste: e => { e.preventDefault(); say.textContent = 'No pasting. Type it.'; } });
+  other.append(el('label', {}, `Then type this out: "${oath}"`, typed), el('button', { textContent: 'I swear' }));
+  other.onsubmit = e => { e.preventDefault(); if (clean(typed.value) !== clean(oath)) { say.textContent = "That's not word for word. Check it again."; typed.focus(); return; } finish('Good enough.'); };
+  none.onclick = () => { other.hidden = false; form.hidden = true; say.textContent = 'Convenient.'; };
+
+  say.textContent = 'The important words only show up on paper. Print it, read it, and prove it.';
+  go.hidden = true; main.append(paper, say, el('div', { className: 'row' }, print, none), form, other, go);
 }
 // Coming back with the browser's Back button starts the step over.
 addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
