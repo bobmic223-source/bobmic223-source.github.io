@@ -213,12 +213,10 @@
     <button id="clear">Clear signature</button>
   </div>
   <p id="note" class="noprint" hidden></p>
-  <p class="noprint">I get a ping when somebody opens this page. It doesn't say who you are or what you picked.</p>
 </section>
 
 <nav id="meter" aria-label="Reasons"><div></div><b id="meterSay">$0</b></nav>
 
-<script src="/ping.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
