@@ -3,6 +3,14 @@ const toy = document.body.dataset.toy, step = +document.body.dataset.step, main 
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const next = () => { location.href = step === 10 ? '/why/' : ['before/', 'you/', 'say/', 'no/', 'because/', 'i/', 'need/', 'ten/', 'bucks/'][step - 1]; };
 const say = el('p'); say.setAttribute('aria-live', 'polite');
+const buzz = ms => navigator.vibrate?.(ms);
+// Remembers when the visitor joined the line, in this tab only.
+const clock = { get: () => { try { return +sessionStorage.getItem('joined') || 0; } catch { return 0; } }, set: v => { try { sessionStorage.setItem('joined', v); } catch {} } };
+if (step === 1 || !clock.get()) clock.set(Date.now());
+const waited = () => { const s = Math.round((Date.now() - clock.get()) / 1000), m = Math.floor(s / 60), n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`; return m ? `${n(m, 'minute')} and ${n(s % 60, 'second')}` : n(s, 'second'); };
+const timer = el('span');
+const showTime = () => { const s = Math.round((Date.now() - clock.get()) / 1000); timer.textContent = `Time wasted: ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+document.querySelector('footer').append(timer); showTime(); setInterval(showTime, 1000);
 const go = el('button', { textContent: 'Continue', onclick: next });
 const bar = () => { const fill = el('div'); return [el('div', { className: 'bar' }, fill), fill]; };
 
@@ -61,16 +69,19 @@ if (toy === 'door') { // a heavy door
   const tick = t => {
     const dt = Math.min((t - last) / 1000, .1); last = t;
     p = Math.min(1, Math.max(0, p + (held ? .2 : -.3) * dt)); fill.style.width = p * 100 + '%';
-    const now = p === 1 ? "It's open." : !p ? 'Hold the button down until it opens.' : !held ? "Don't let go, it's closing." : p < .5 ? 'Heavy, right?' : p < .85 ? 'Keep pushing.' : 'Almost.';
+    const now = p === 1 ? `It's open. That took you ${waited()}.` : !p ? 'Hold the button down until it opens.' : !held ? "Don't let go, it's closing." : p < .5 ? 'Heavy, right?' : p < .85 ? 'Keep pushing.' : 'Almost.';
     if (now !== phase) say.textContent = phase = now;
-    p === 1 ? setTimeout(next, 500) : requestAnimationFrame(tick);
+    p === 1 ? setTimeout(next, 1800) : requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 }
 if (toy === 'wrap') { // bubble wrap
   const wrap = el('div', { className: 'wrap' }); let left = 20;
   const show = () => { say.textContent = left ? `${left} to go. You have to get them all.` : 'All popped. That was the best part, honestly.'; go.disabled = left > 0; };
-  for (let i = 1; i <= 20; i++) { const b = el('button', { onclick() { b.disabled = true; left--; show(); } }); b.setAttribute('aria-label', 'Bubble ' + i); wrap.append(b); }
+  for (let i = 1; i <= 20; i++) { const b = el('button', { onclick: () => pop(b) }); b.setAttribute('aria-label', 'Bubble ' + i); wrap.append(b); }
+  function pop(b) { if (b.disabled) return; b.disabled = true; left--; buzz(12); show(); }
+  const drag = e => { if (!e.buttons) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('.wrap button'); if (b) pop(b); };
+  wrap.onpointermove = drag;
   main.append(wrap, say, go); show();
 }
 if (toy === 'coin') { // a coin that takes three flips
@@ -81,7 +92,7 @@ if (toy === 'coin') { // a coin that takes three flips
     go.disabled = true; say.textContent = '...'; n++;
     const face = n === 3 ? 'HEADS' : 'TAILS';
     const spin = coin.animate([{ transform: 'none' }, { transform: 'translateY(-7rem) rotateX(900deg)', offset: .5 }, { transform: 'rotateX(1800deg)' }], { duration: 1500, easing: 'ease-in-out' });
-    setTimeout(() => { coin.textContent = face; }, 750);
+    setTimeout(() => { coin.textContent = face; buzz(20); }, 750);
     await spin.finished;
     say.textContent = ['', 'Tails. Again.', 'Tails. Unlucky.', 'Heads! It was always going to take three.'][n];
     go.textContent = n === 3 ? 'Continue' : 'Flip again'; go.disabled = false;
@@ -127,7 +138,7 @@ if (toy === 'chase') { // a button that runs away six times
   const run = () => {
     const w = arena.clientWidth - go.offsetWidth, h = arena.clientHeight - go.offsetHeight, ox = x, oy = y;
     x = ox > w / 2 ? Math.random() * w * .3 : w * (.7 + Math.random() * .3); y = oy > h / 2 ? Math.random() * h * .35 : h * (.65 + Math.random() * .35);
-    n++; movedAt = Date.now(); place();
+    n++; movedAt = Date.now(); buzz(15); place();
     say.textContent = ['', 'Too slow.', 'Nope.', 'Over here.', 'You almost had it.', 'One more.', "OK, I'm tired. You win."][n];
     if (n === 6) go.textContent = 'Fine, continue';
   };

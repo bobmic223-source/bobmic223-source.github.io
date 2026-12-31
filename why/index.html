@@ -101,6 +101,7 @@
 <header>
   <h1 id="title">Why you should give me 10 bucks</h1>
   <p>I have ten reasons, and each one is worth a dollar. Play with it, and if it works on you, check it off. You can poke the title too.</p>
+  <p id="waited" hidden></p>
   <div class="row">
     <button id="lights" aria-pressed="false">Turn off the lights</button>
     <button id="sound" aria-pressed="false">Turn on sound</button>
@@ -282,6 +283,14 @@ function rain(words, n) {
 {
   const h = $('title'), text = h.textContent, letters = [];
   h.setAttribute('aria-label', text); h.textContent = '';
+  // If they came through the waiting line, say how long it took. Set before the letters are measured.
+  let joined = 0;
+  try { joined = +sessionStorage.getItem('joined'); sessionStorage.removeItem('joined'); } catch {}
+  if (joined) {
+    const sec = Math.round((Date.now() - joined) / 1000), m = Math.floor(sec / 60);
+    $('waited').hidden = false;
+    $('waited').textContent = `It took you ${m ? count(m, 'minute') + ' and ' + count(sec % 60, 'second') : count(sec, 'second')} to get in here. You can't leave with nothing to show for it.`;
+  }
   text.split(' ').forEach((word, i) => {
     const w = el('span'); w.setAttribute('aria-hidden', 'true');
     for (const ch of word) { const n = el('i', { textContent: ch }); w.append(n); letters.push({ n, x: 0, y: 0, vx: 0, vy: 0, r: 0 }); }
