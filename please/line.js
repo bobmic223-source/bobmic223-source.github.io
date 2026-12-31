@@ -233,20 +233,30 @@ if (toy === 'terms') { // the important words only exist on the printed copy
   const finish = text => { form.hidden = other.hidden = true; print.disabled = none.disabled = true; say.textContent = `${text} That all took you ${waited()}.`; go.hidden = false; go.textContent = 'Enter the website'; go.focus(); };
   const clean = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
 
+  // Messages go right under the button that was pressed.
+  const note = f => { const n = el('p', { className: 'note' }); n.setAttribute('aria-live', 'polite'); f.append(n); return text => { n.textContent = text; n.scrollIntoView({ block: 'nearest' }); }; };
+
   const blanks = deal.ask.map(i => { const input = el('input', { type: 'text', autocomplete: 'off', spellcheck: false }); input.setAttribute('autocapitalize', 'none'); form.append(el('label', {}, `Rule ${i + 1}: ${rules[i].replace('#', '_____')}`, input)); return [i, input]; });
   form.append(el('button', { textContent: 'I read it' }));
+  const tellForm = note(form);
   form.onsubmit = e => {
     e.preventDefault();
     const bad = blanks.find(([i, input]) => clean(input.value).replace(/^an? /, '') !== deal.words[i]);
-    if (bad) { say.textContent = `Rule ${bad[0] + 1} is wrong. Go read your paper.`; bad[1].focus(); return; }
+    if (bad) { bad[1].focus(); tellForm(`Rule ${bad[0] + 1} is wrong. Go read your paper.`); return; }
     finish('You really read it.');
   };
   print.onclick = () => { form.hidden = false; other.hidden = true; say.textContent = 'Now fill in the blanks from your paper. Saving it as a PDF counts.'; window.print(); };
 
   const oath = 'I have no printer, but I read every rule I could see, and I still think 10 bucks is a very reasonable thing to ask for.';
-  const typed = el('input', { type: 'text', autocomplete: 'off', spellcheck: false, onpaste: e => { e.preventDefault(); say.textContent = 'No pasting. Type it.'; } });
+  const typed = el('textarea', { rows: 5, autocomplete: 'off', onpaste: e => { e.preventDefault(); tellOther('No pasting. Type it.'); } });
   other.append(el('label', {}, `Then type this out: "${oath}"`, typed), el('button', { textContent: 'I swear' }));
-  other.onsubmit = e => { e.preventDefault(); if (clean(typed.value) !== clean(oath)) { say.textContent = "That's not word for word. Check it again."; typed.focus(); return; } finish('Good enough.'); };
+  const tellOther = note(other);
+  // How many letters are off, so small typos still pass.
+  const off = (a, b) => { let row = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const now = [i]; for (let j = 1; j <= b.length; j++) now[j] = Math.min(now[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])); row = now; } return row[b.length]; };
+  other.onsubmit = e => { e.preventDefault(); const got = clean(typed.value), want = clean(oath), wrong = off(got, want);
+    if (wrong <= 10) return finish('Good enough.');
+    const a = got.split(' '), b = want.split(' '), i = b.findIndex((w, k) => a[k] === undefined || off(a[k], w) > 2);
+    tellOther(!got ? 'You have to type it first.' : a.length < b.length && i >= a.length ? `Keep going. The next word is "${b[a.length]}".` : `Close, but check around the word "${b[Math.max(i, 0)]}".`); typed.focus({ preventScroll: true }); };
   none.onclick = () => { other.hidden = false; form.hidden = true; say.textContent = 'Convenient.'; };
 
   say.textContent = 'The important words only show up on paper. Print it, read it, and prove it.';

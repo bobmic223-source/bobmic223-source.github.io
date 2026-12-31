@@ -43,7 +43,7 @@ footer span:last-child { font-variant-numeric: tabular-nums; }
 .memory button:hover { background: #fff; color: #000; }
 .memory button.lit, .memory button.lit:hover { background: #000; }
 .letters { display: block; width: 100%; max-width: 30rem; height: 9rem; border: 3px solid #000; margin: 0 0 1.2rem; }
-input { font: 700 1.2rem Arial, Helvetica, sans-serif; color: #000; background: #fff; border: 3px solid #000; border-radius: 0; padding: .6rem .8rem; min-height: 3.2rem; width: 100%; max-width: 24rem; }
+input, textarea { font: 700 1.2rem Arial, Helvetica, sans-serif; color: #000; background: #fff; border: 3px solid #000; border-radius: 0; padding: .6rem .8rem; min-height: 3.2rem; width: 100%; max-width: 24rem; }
 form { width: 100%; margin: 0; }
 form label { display: block; margin: 0 0 1rem; }
 form label input { display: block; margin-top: .3rem; }
@@ -68,3 +68,5 @@ form label input { display: block; margin-top: .3rem; }
   .paperonly { display: block; margin-top: 28pt; }
 }
 form > input { margin-bottom: 1.4rem; }
+textarea { display: block; margin-top: .4rem; max-width: 30rem; line-height: 1.35; resize: vertical; }
+.note { margin: 1rem 0 0; font-weight: 700; scroll-margin: 1rem; }
