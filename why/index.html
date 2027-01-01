@@ -9,21 +9,21 @@
   :root, #paper { --k: #000; --w: #fff; color-scheme: light; }
   html.dark { --k: #fff; --w: #000; color-scheme: dark; }
   html { background: var(--w); color: var(--k); }
-  body { margin: 0 auto; max-width: 40rem; padding: 2rem 1rem 6rem; font: 1.0625rem/1.5 Arial, Helvetica, sans-serif; overflow-x: hidden; }
-  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1rem; font-weight: 700; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  body { margin: 0 auto; max-width: 54rem; padding: 2.5rem 1.1rem 7rem; font: 1.35rem/1.5 Arial, Helvetica, sans-serif; overflow-x: hidden; }
+  h1 { font-size: clamp(2.8rem, 11vw, 5rem); line-height: 1.1; margin: 0 0 1.2rem; font-weight: 700; cursor: pointer; user-select: none; -webkit-user-select: none; }
   h1 span { display: inline-block; }
   h1 i { display: inline-block; font-style: normal; will-change: transform; }
-  h2 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 .6rem; font-weight: 700; }
-  section { padding-top: 3.2rem; }
+  h2 { font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.2; margin: 0 0 .7rem; font-weight: 700; }
+  section { padding-top: 4.5rem; }
   p { margin: 0 0 1rem; }
   b { font-variant-numeric: tabular-nums; }
   button, input { font: inherit; color: var(--k); background: var(--w); border: 1px solid var(--k); border-radius: 3px; }
-  button { cursor: pointer; padding: .4rem .8rem; min-height: 2.6rem; touch-action: manipulation; }
+  button { cursor: pointer; padding: .6rem 1.1rem; min-height: 3.4rem; touch-action: manipulation; }
   button:hover { text-decoration: underline; }
   button[aria-pressed=true] { background: var(--k); color: var(--w); }
   :focus-visible { outline: 2px solid var(--k); outline-offset: 2px; }
-  input[type=text] { width: 100%; padding: .5rem .6rem; min-height: 2.75rem; }
-  input[type=checkbox] { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--k); }
+  input[type=text] { width: 100%; padding: .6rem .7rem; min-height: 3.4rem; }
+  input[type=checkbox] { width: 1.7rem; height: 1.7rem; margin: 0; flex: none; accent-color: var(--k); }
 
   input[type=range] { width: 100%; height: 2.5rem; border: 0; margin: 0; background: none; accent-color: var(--k); cursor: pointer; }
 
@@ -31,34 +31,34 @@
   canvas { display: block; width: 100%; }
   .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 0 0 1rem; }
   .box { border: 1px solid var(--k); margin: 0 0 1rem; position: relative; overflow: hidden; }
-  .big { font-size: 1.2rem; line-height: 1.35; font-weight: 700; margin: 0; }
+  .big { font-size: 1.6rem; line-height: 1.3; font-weight: 700; margin: 0; }
   .center { display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; }
   .ends { display: flex; justify-content: space-between; font-size: .95rem; margin-bottom: 1rem; }
-  .drop { display: inline-flex; gap: .5rem; align-items: center; min-height: 2.6rem; cursor: pointer; }
+  .drop { display: inline-flex; gap: .7rem; align-items: center; min-height: 3.2rem; cursor: pointer; }
   .drag { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 
-  #meter { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; gap: 1rem; align-items: center; padding: .3rem max(1rem, calc(50vw - 19rem)); background: var(--w); border-top: 1px solid var(--k); }
+  #meter { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; gap: 1rem; align-items: center; padding: .3rem max(1rem, calc(50vw - 26rem)); background: var(--w); border-top: 1px solid var(--k); }
   #meter div { flex: 1; display: flex; }
   #meter a { flex: 1; min-height: 2.4rem; color: var(--k); display: grid; place-items: center; }
   #meter a.on { font-weight: 700; text-decoration: none; background: var(--k); color: var(--w); }
 
-  #shoutBox { height: 14rem; }
+  #shoutBox { height: 19rem; }
   #shout { font-weight: 700; line-height: 1; }
   #hold { touch-action: none; }
-  #stack { height: 20rem; }
-  #table { height: 25rem; }
+  #stack { height: 25rem; }
+  #table { height: 31rem; }
   #table .zone { position: absolute; left: 0; right: 0; padding: .5rem .8rem; font-weight: 700; }
   #table .mine { top: 0; height: 42%; background: var(--k); color: var(--w); }
   #table .yours { bottom: 0; height: 58%; display: flex; align-items: end; }
-  .bill { position: absolute; left: 0; top: 0; width: 6.4rem; height: 2.9rem; background: var(--w); border: 1px solid var(--k); box-shadow: inset 0 0 0 3px var(--w), inset 0 0 0 4px var(--k); display: grid; place-items: center; font-weight: 700; cursor: grab; touch-action: none; will-change: transform; }
-  .bill::before { content: ""; position: absolute; width: 2.1rem; height: 2.1rem; border: 1px solid var(--k); border-radius: 50%; }
+  .bill { position: absolute; left: 0; top: 0; width: 8.3rem; height: 3.8rem; background: var(--w); border: 1px solid var(--k); box-shadow: inset 0 0 0 3px var(--w), inset 0 0 0 4px var(--k); display: grid; place-items: center; font-weight: 700; cursor: grab; touch-action: none; will-change: transform; }
+  .bill::before { content: ""; position: absolute; width: 2.7rem; height: 2.7rem; border: 1px solid var(--k); border-radius: 50%; }
   .bill:active { cursor: grabbing; }
-  #receipt { font: 1rem/1.5 "Courier New", Courier, monospace; padding: 1rem; max-width: 24rem; }
+  #receipt { font: 1.15rem/1.5 "Courier New", Courier, monospace; padding: 1.1rem; max-width: 32rem; }
   #receipt div { display: flex; justify-content: space-between; gap: 1rem; animation: feed .3s steps(5) both; }
   #receipt div span:last-child { text-align: right; }
   #receipt hr { border: 0; border-top: 1px dashed var(--k); }
   @keyframes feed { from { transform: translateY(-1rem); opacity: 0; } }
-  #ticket { height: 13rem; max-width: 30rem; }
+  #ticket { height: 17rem; }
   #ticket canvas { position: absolute; inset: 0; height: 100%; touch-action: none; cursor: crosshair; }
   #prize { height: 100%; display: grid; place-items: center; align-content: center; gap: .3rem; font-weight: 700; font-size: clamp(1.4rem, 7vw, 2.2rem); line-height: 1.1; }
   #reels { display: grid; grid-template-columns: repeat(3, 1fr); height: 9rem; }
@@ -66,22 +66,22 @@
   .reel + .reel { border-left: 1px solid var(--k); }
   .reel div div { height: 3rem; display: grid; place-items: center; font-weight: 700; font-size: clamp(.85rem, 4.2vw, 1.7rem); white-space: nowrap; }
   #reels::after { content: ""; position: absolute; left: 0; right: 0; top: calc(3rem - 2px); height: calc(3rem + 4px); border: solid var(--k); border-width: 4px 0; pointer-events: none; }
-  #game { height: 22rem; touch-action: pan-y; cursor: none; }
-  #log { height: 17rem; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .6rem; }
+  #game { height: 27rem; touch-action: pan-y; cursor: none; }
+  #log { height: 22rem; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .6rem; }
   #log p { margin: 0; padding: .4rem .8rem; border: 1px solid var(--k); border-radius: 12px; max-width: 85%; overflow-wrap: anywhere; }
   #log .them { align-self: flex-end; }
   #log .mine { align-self: flex-start; background: var(--k); color: var(--w); }
   #say { display: flex; gap: .6rem; margin: 0 0 1rem; }
   #thanksBox { min-height: 12rem; }
   #thanksSay { margin: 0; font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; }
-  #map { height: 13rem; }
+  #map { height: 17rem; }
   .fall { position: fixed; z-index: 9; top: 0; left: 0; font-weight: 700; pointer-events: none; white-space: nowrap; }
   #answers { min-height: 3rem; }
   #no { transition: transform .18s; position: relative; z-index: 2; }
 
-  h3.toy { font-size: 1.1rem; line-height: 1.3; font-weight: 700; margin: 2.4rem 0 .4rem; }
+  h3.toy { font-size: 1.7rem; line-height: 1.25; font-weight: 700; margin: 3.2rem 0 .5rem; }
   #plinko { height: 27rem; cursor: pointer; }
-  #piano { display: grid; grid-template-columns: repeat(8, 1fr); height: 12rem; touch-action: none; }
+  #piano { display: grid; grid-template-columns: repeat(8, 1fr); height: 16rem; touch-action: none; }
   #piano button { border: 0; padding: 0 0 .7rem; display: flex; align-items: flex-end; justify-content: center; touch-action: none; font-size: 1rem; transform: none; }
   #piano button + button { border-left: 1px solid var(--k); }
   #piano button:hover { background: var(--w); color: var(--k); }
@@ -113,7 +113,7 @@
 
 <header>
   <h1 id="title">Why you should give me 10 bucks</h1>
-  <p>I made this page to try and get 10 bucks. There are ten reasons on here and you can mess around with all of them. If one of them convinces you, check the box under it. Every box is $1.</p>
+  <p>I made this page to try and get 10 bucks. There are ten reasons on here and you can mess around with all of them. If one of them convinces you, check the box under it. Every box is $1. It has sound so turn it up, or turn it off here.</p>
   <p id="waited" hidden></p>
   <div class="row">
     <button id="lights" aria-pressed="false">Dark mode</button>
@@ -213,7 +213,7 @@
   <div class="row"><button id="dropOne">Drop one</button><button id="dropTen">Drop ten</button><span id="plinkoSay" aria-live="polite">Dropped 0.</span></div>
 
   <h3 class="toy">Piano</h3>
-  <p>Click the keys or press 1 to 8. It makes sound.</p>
+  <p>Click the keys or press 1 to 8. </p>
   <div class="box drag" id="piano"></div>
   <div class="row"><button id="song">Play a song</button><span id="pianoSay" aria-live="polite"></span></div>
 
@@ -259,6 +259,7 @@
 
 <nav id="meter" aria-label="Reasons"><div></div><b id="meterSay">$0 of $10</b></nav>
 
+<script src="/sounds/sounds.js?v=1"></script>
 <script>
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -287,25 +288,12 @@ function fit(c) {
   return [x, w, h];
 }
 
-let audio = null, soundOn = false;
-function beep(freq, len = .08, vol = .05) {
-  if (!soundOn || audio.state !== 'running') return;
-  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
-  o.type = 'square'; o.frequency.value = freq;
-  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len);
-  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len);
-}
-const tune = notes => notes.forEach((n, i) => setTimeout(beep, i * 90, n, .12));
-$('sound').onclick = () => {
-  const on = soundOn = !soundOn;
-  audio ??= new AudioContext(); audio.resume();
-  $('sound').setAttribute('aria-pressed', on); $('sound').textContent = on ? 'Sound: on' : 'Sound: off';
-  tune([440, 660]);
-};
+sfx.button($('sound'));
+sfx.load(['coin', 'paper', 'crumple', 'check', 'scratch', 'tear', 'knock', 'snap', 'ratchet', 'click', 'typing', 'piano', 'claps', 'yay', 'bigyay', 'woo', 'aww', 'gasp', 'laugh', 'laugh2', 'chuckle', 'sigh', 'uhoh', 'hmm', 'thanks', 'ohyeah', 'coins', 'printer', 'pop', 'throat', 'boo']);
 $('lights').onclick = () => {
   const dark = root.classList.toggle('dark');
   $('lights').setAttribute('aria-pressed', dark); $('lights').textContent = dark ? 'Light mode' : 'Dark mode';
-  dispatchEvent(new Event('lights')); beep(dark ? 180 : 520);
+  dispatchEvent(new Event('lights')); sfx('click', { v: 2 });
 };
 
 function rain(words, n) {
@@ -342,7 +330,7 @@ function rain(words, n) {
   measure(); addEventListener('resize', measure);
   let px = -999, py = -999;
   addEventListener('pointermove', e => { px = e.pageX; py = e.pageY; });
-  h.onclick = () => { letters.forEach(l => { l.vx += rand(-1400, 1400); l.vy += rand(-1100, 1100); }); tune([700, 500, 300]); };
+  h.onclick = () => { letters.forEach(l => { l.vx += rand(-1400, 1400); l.vy += rand(-1100, 1100); }); sfx('laugh'); };
   if (!calm) loop(h, dt => letters.forEach(l => {
     const dx = l.hx + l.x - px, dy = l.hy + l.y - py, d = Math.hypot(dx, dy) || 1;
     if (d < 95) { const f = (95 - d) * 90; l.vx += dx / d * f * dt; l.vy += dy / d * f * dt; }
@@ -357,13 +345,13 @@ const reasons = [];
 let update = () => {};
 function reason(id, onPaper) {
   const r = { id, onPaper, on: false };
-  $(id).append(el('label', { className: 'drop' }, el('input', { type: 'checkbox', onchange: e => { r.on = e.target.checked; tune(r.on ? [520, 780] : [300]); update(); } }), 'ok that\'s worth $1'));
+  $(id).append(el('label', { className: 'drop' }, el('input', { type: 'checkbox', onchange: e => { r.on = e.target.checked; sfx(r.on ? 'check' : 'scratch'); update(); } }), 'ok that\'s worth $1'));
   reasons.push(r);
 }
 
 // 1. I asked: hold to get louder
 {
-  let vol = 0, held = false, peak = 0, tick = 0;
+  let vol = 0, held = false, peak = 0, tick = 1, yelled = false;
   const lines = ['Can I have 10 bucks?', 'Can I please have 10 bucks?', 'CAN I HAVE 10 BUCKS?', 'CAN I HAVE 10 BUUUCKS?!', 'CAN I HAVE 10 BUUUUCKS!!!'];
   const press = on => () => { held = on; };
   $('hold').onpointerdown = e => { $('hold').setPointerCapture(e.pointerId); held = true; };
@@ -376,10 +364,12 @@ function reason(id, onPaper) {
     vol = Math.min(1, Math.max(0, vol + (held ? .45 : -.6) * dt)); peak = Math.max(peak, vol);
     const shake = calm ? 0 : vol * vol * 14, p = $('shout');
     p.textContent = lines[Math.min(4, Math.floor(vol * 5))];
-    p.style.fontSize = `min(${1.4 + vol * 3}rem, ${6 + vol * 4}vw)`;
+    p.style.fontSize = `min(${2 + vol * 3.6}rem, ${7 + vol * 4}vw)`;
     p.style.transform = `translate(${rand(-shake, shake)}px,${rand(-shake, shake)}px) rotate(${rand(-shake, shake) / 4}deg)`;
     $('volume').textContent = vol === 1 ? "ok that's the loudest it goes" : `Volume: ${Math.round(vol * 100)}%` + (peak === 1 && !held ? '' : '');
-    if (held && (tick += dt) > .09) { tick = 0; beep(160 + vol * 700, .07); }
+    if (held && vol < 1 && (tick += dt) > .42 - vol * .27) { tick = 0; sfx('knock', { v: .3 + vol * 1.3 }); }
+    if (vol === 1 && !yelled) { yelled = true; sfx('woo'); }
+    if (!held && vol < .5) yelled = false;
   });
   reason('r1', 'They asked nicely.');
 }
@@ -397,7 +387,7 @@ function reason(id, onPaper) {
     $('more').setAttribute('aria-valuetext', a);
     $('moreSay').textContent = amt === 10 ? "This is what I'm asking for. A penny is thicker than this." : amt < 100 ? "Still not that much." : amt < 1000 ? "I'd probably have to pay you back for this one." : amt < 20000 ? "Ok this is a lot of money." : amt < 900000 ? "Nobody is giving me this." : "That's taller than the Statue of Liberty. 10 bucks is fine.";
   };
-  $('more').oninput = () => { set(); beep(200 + $('more').value * 9, .04, .03); };
+  $('more').oninput = () => { set(); if (+$('more').value === 100) sfx('gasp', { gap: 2500 }); else sfx('paper', { v: .6, gap: 110 }); };
   set();
   loop($('stack'), dt => {
     const [x, w, h] = fit($('stack')), base = h - 14, target = Math.max(.08, amt * .0043 * 1.25);
@@ -435,7 +425,7 @@ function reason(id, onPaper) {
     b.n.setAttribute('aria-hidden', 'true');
     place(b, i); table.append(b.n); bills.push(b);
     let ox, oy, lt;
-    b.n.onpointerdown = e => { b.n.setPointerCapture(e.pointerId); b.held = true; b.n.style.zIndex = ++z; ox = e.clientX - b.x; oy = e.clientY - b.y; lt = e.timeStamp; b.vx = b.vy = b.vr = 0; beep(400, .04); };
+    b.n.onpointerdown = e => { b.n.setPointerCapture(e.pointerId); b.held = true; b.n.style.zIndex = ++z; ox = e.clientX - b.x; oy = e.clientY - b.y; lt = e.timeStamp; b.vx = b.vy = b.vr = 0; sfx('paper'); };
     b.n.onpointermove = e => {
       if (!b.held) return;
       const nx = e.clientX - ox, ny = e.clientY - oy, dt = Math.max(e.timeStamp - lt, 4) / 1000;
@@ -455,14 +445,14 @@ function reason(id, onPaper) {
       if (!b.held) {
         const f = Math.exp(-2.6 * dt);
         b.vx *= f; b.vy *= f; b.vr *= f; b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt;
-        const hit = (p, v, max) => { if (b[p] < 0 || b[p] > max) { b[p] = Math.min(max, Math.max(0, b[p])); if (Math.abs(b[v]) > 60) beep(120 + Math.abs(b[v]) / 5, .04); b[v] *= -.35; b.vr *= -1; } };
+        const hit = (p, v, max) => { if (b[p] < 0 || b[p] > max) { b[p] = Math.min(max, Math.max(0, b[p])); if (Math.abs(b[v]) > 60) sfx('paper', { v: Math.min(1, Math.abs(b[v]) / 900), gap: 90 }); b[v] *= -.35; b.vr *= -1; } };
         hit('x', 'vx', W - bw); hit('y', 'vy', H - bh);
       }
       b.n.style.transform = `translate(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px) rotate(${b.r.toFixed(1)}deg)`;
     }
     const n = bills.filter(b => !b.held && mine(b)).length;
     if (n === had) return;
-    if (n > had && had >= 0) tune([600, 900]);
+    if (n > had && had >= 0) sfx(n === 10 ? 'ohyeah' : 'crumple', { v: .8 });
     if (n === 10 && had >= 0) rain(['$1'], 24);
     had = n;
     $('mineSay').textContent = `Me: $${n}`; $('yoursSay').textContent = `You: $${10 - n}`;
@@ -488,7 +478,7 @@ function reason(id, onPaper) {
     const b = el('button', { textContent: i.name, onclick() {
       i.on = !i.on; b.setAttribute('aria-pressed', i.on);
       if (i.on) list.append(i.row = line(i.name, i.note)); else i.row.remove();
-      tune(i.on ? [900, 850, 900] : [250]); total();
+      sfx(i.on ? 'scratch' : 'tear'); total();
     } });
     b.setAttribute('aria-pressed', 'false'); $('worse').append(b);
   });
@@ -512,7 +502,7 @@ function reason(id, onPaper) {
   function scratch(p) {
     const x = c.getContext('2d');
     x.globalCompositeOperation = 'destination-out'; x.lineWidth = 46; x.lineCap = 'round';
-    x.beginPath(); x.moveTo(...(last || p)); x.lineTo(p[0] + .1, p[1]); x.stroke(); last = p; beep(rand(1500, 2600), .02, .02);
+    x.beginPath(); x.moveTo(...(last || p)); x.lineTo(p[0] + .1, p[1]); x.stroke(); last = p; sfx('scratch', { gap: 130 });
   }
   function check() {
     if (done) return;
@@ -520,7 +510,7 @@ function reason(id, onPaper) {
     let gone = 0, all = 0;
     for (let i = 3; i < d.length; i += 4 * 97) { all++; if (!d[i]) gone++; }
     if (gone / all < .55) return;
-    done = true; n++; tune([500, 400, 300, 200]);
+    done = true; n++; sfx(n % 2 ? 'aww' : 'sigh');
     $('scratchSay').textContent = n === 1 ? 'You didn\'t win. If you gave me the 10 bucks I would at least say thank you.' : `That's ${n} tickets now and you still didn't win.`;
   }
   const at = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -556,14 +546,14 @@ function reason(id, onPaper) {
     const want = rigged[Math.min(pulls++, 2)];
     await Promise.all(strips.map(async (s, k) => {
       const from = s.at % 5 + 5, to = 25 + k * 5 + want[k];
-      const ticks = setInterval(() => beep(260 + k * 90, .02, .03), 90);
+      const ticks = setInterval(() => sfx('click'), 90);
       await s.animate([{ transform: show(s, from) }, { transform: show(s, to) }], { duration: calm ? 1 : 900 + k * 500, easing: 'cubic-bezier(.15,.7,.25,1.04)' , fill: 'forwards' }).finished;
-      clearInterval(ticks); s.at = to; beep(700, .1);
+      clearInterval(ticks); s.at = to; sfx('knock');
     }));
     const text = want.map((w, k) => words[k][w]).join(' ').toLowerCase();
     const win = pulls >= 3;
     $('slotSay').textContent = !win ? `"${text[0].toUpperCase() + text.slice(1)}." Hm, try again.` : pulls === 3 ? '"Give me 10 bucks." See, it said it, not me.' : `"Give me 10 bucks" ${pulls - 2} times now. Ok I made it do that.`;
-    if (win) { rain(['$10', 'JACKPOT', 'GIVE ME 10 BUCKS'], 30); tune([523, 659, 784, 1047, 784, 1047]); }
+    if (win) { rain(['$10', 'JACKPOT', 'GIVE ME 10 BUCKS'], 30); sfx('coins'); sfx('bigyay'); }
     busy = false;
   };
   reason('r6', 'The slot machine said to.');
@@ -580,8 +570,8 @@ function reason(id, onPaper) {
   $('play').onclick = () => { on = true; got = missed = time = next = 0; bills = []; $('gameSay').textContent = 'Go.'; $('play').textContent = 'Start over'; c.focus({ preventScroll: true }); };
   function end() {
     on = false; $('play').textContent = 'Play again';
-    if (got === 10) { rain(['$1', '$10'], 20); tune([523, 659, 784, 1047]); $('gameSay').textContent = `It took you ${Math.round(time)} seconds to get 10 bucks. Giving it to me would be a lot faster.`; }
-    else { tune([300, 250, 200]); $('gameSay').textContent = `You caught $${got}. It would be easier to just give it to me.`; }
+    if (got === 10) { rain(['$1', '$10'], 20); sfx('yay'); $('gameSay').textContent = `It took you ${Math.round(time)} seconds to get 10 bucks. Giving it to me would be a lot faster.`; }
+    else { sfx('aww'); $('gameSay').textContent = `You caught $${got}. It would be easier to just give it to me.`; }
   }
   loop(c, dt => {
     const [g, w, h] = fit(c), ww = 92, wy = h - 46;
@@ -593,8 +583,8 @@ function reason(id, onPaper) {
       for (const b of bills) {
         b.y += b.v * dt; b.p += dt * 4;
         const bx = b.x + Math.sin(b.p) * 14;
-        if (b.y + 30 > wy && b.y < wy + 14 && bx + 58 > wx && bx < wx + ww) { b.gone = true; got++; beep(500 + got * 60, .1); }
-        else if (b.y > h) { b.gone = true; missed++; beep(120, .15); }
+        if (b.y + 30 > wy && b.y < wy + 14 && bx + 58 > wx && bx < wx + ww) { b.gone = true; got++; sfx('paper', { v: 1.3 }); }
+        else if (b.y > h) { b.gone = true; missed++; sfx('uhoh', { v: .6, gap: 1500 }); }
       }
       bills = bills.filter(b => !b.gone);
       if (got >= 10 || missed >= 5) { got = Math.min(got, 10); end(); }
@@ -632,9 +622,9 @@ function reason(id, onPaper) {
   const post = (who, text) => { $('log').append(el('p', { className: who, textContent: text })); $('log').scrollTop = $('log').scrollHeight; };
   function argue(text) {
     text = text.trim(); if (!text) return;
-    post('them', text); beep(350);
+    post('them', text); sfx('typing', { v: .5 });
     const t = text.toLowerCase().replace(/\u2019/g, "'"), hit = replies.find(([r]) => r.test(t));
-    setTimeout(() => { post('mine', hit ? hit[1] : spare[odd++ % spare.length]); $('score').textContent = `I've answered ${++me} so far`; tune([500, 700]); }, 600);
+    setTimeout(() => { post('mine', hit ? hit[1] : spare[odd++ % spare.length]); $('score').textContent = `I've answered ${++me} so far`; sfx(['hmm', 'throat', 'chuckle', 'sigh'][me % 4]); }, 600);
   }
   $('say').onsubmit = e => { e.preventDefault(); argue($('excuse').value); $('excuse').value = ''; };
   ["I'm broke", 'Is this a scam?', 'Get a job', 'No'].forEach(q => $('quick').append(el('button', { textContent: q, onclick: () => argue(q) })));
@@ -650,7 +640,7 @@ function reason(id, onPaper) {
     $('thanksSay').textContent = t; $('thanksSay').style.fontSize = `min(${size}rem, ${size * 4}vw)`;
     $('thanks').setAttribute('aria-valuetext', t);
     if (i > was && i >= 3) rain(i === 4 ? ['THANK YOU', 'WOW', 'A HERO', 'THANK YOU!!!'] : ['THANKS'], i === 4 ? 45 : 14);
-    if (i !== was) tune([400, 500, 600, 700, 800].slice(0, i + 1));
+    if (i !== was) sfx(i < 4 ? 'thanks' : 'bigyay', { v: .5 + i * .2 });
     was = i;
   };
   $('thanks').oninput = set; set();
@@ -699,11 +689,11 @@ function reason(id, onPaper) {
       if (b.x < R) { b.x = R; b.vx = Math.abs(b.vx) * .6; } if (b.x > w - R) { b.x = w - R; b.vx = -Math.abs(b.vx) * .6; }
       if (b.age < 7) for (const [px, py] of ps) { // a coin that gets stuck stops hitting pegs
         const dx = b.x - px, dy = b.y - py, l = Math.hypot(dx, dy) || 1, min = R + 5;
-        if (l < min) { const nx = dx / l, ny = dy / l, v = b.vx * nx + b.vy * ny; b.x = px + nx * min; b.y = py + ny * min; if (v < 0) { b.vx -= 1.45 * v * nx - rand(-25, 25); b.vy -= 1.45 * v * ny; if (v < -80) beep(rand(700, 1100), .03, .02); } }
+        if (l < min) { const nx = dx / l, ny = dy / l, v = b.vx * nx + b.vy * ny; b.x = px + nx * min; b.y = py + ny * min; if (v < 0) { b.vx -= 1.45 * v * nx - rand(-25, 25); b.vy -= 1.45 * v * ny; if (v < -80) sfx('click', { v: .7, r: rand(.9, 1.5), gap: 60 }); } }
       }
       const k = Math.min(4, Math.max(0, Math.floor(b.x / bw)));
-      if (k === 2 && b.y > top - R && !b.gone) { b.y = top - R; b.vy = -rand(170, 260); b.vx = (b.x < w / 2 ? -1 : 1) * rand(110, 200); lidHits++; beep(180, .08); tell(); }
-      else if (b.y > h - 20 && !b.gone) { b.gone = true; mine++; flash[k] = 1; beep(660, .1); tell(); }
+      if (k === 2 && b.y > top - R && !b.gone) { b.y = top - R; b.vy = -rand(170, 260); b.vx = (b.x < w / 2 ? -1 : 1) * rand(110, 200); lidHits++; sfx('knock'); tell(); }
+      else if (b.y > h - 20 && !b.gone) { b.gone = true; mine++; flash[k] = 1; sfx('coin'); tell(); }
     }
     coins = coins.filter(b => !b.gone);
     g.fillStyle = blank(); g.fillRect(0, 0, w, h); g.fillStyle = g.strokeStyle = ink(); g.lineWidth = 3; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -724,8 +714,8 @@ function reason(id, onPaper) {
   const notes = [262, 294, 330, 349, 392, 440, 494, 523], keys = [];
   let played = 0, playing = false;
   const hit = i => {
-    if (!soundOn) $('sound').click();
-    beep(notes[i], .35, .08); played++;
+    if (!sfx.on()) $('sound').click();
+    sfx('piano', { r: notes[i] / 293.7, gap: 0 }); played++;
     keys[i].classList.add('down'); clearTimeout(keys[i].t); keys[i].t = setTimeout(() => keys[i].classList.remove('down'), 180);
     if (!playing) $('pianoSay').textContent = played < 10 ? `${count(played, 'note')}. If they were $1 each that would be $${played}.` : `$${played} worth of notes now.`;
   };
@@ -751,9 +741,9 @@ function reason(id, onPaper) {
   let n = 0, busy = false;
   $('ball').onclick = async () => {
     if (busy) return;
-    busy = true; $('ballSay').textContent = '...'; [0, 1, 2, 3].forEach(i => setTimeout(beep, i * 110, 150 + i % 2 * 60, .06));
+    busy = true; $('ballSay').textContent = '...'; sfx('hmm');
     if (!calm) await $('ball').animate([0, -22, 20, -18, 16, -10, 6, 0].map((x, i) => ({ transform: `translate(${x}px,${i % 2 * -8}px) rotate(${x / 2}deg)` })), 650).finished;
-    $('ballSay').textContent = says[n++ % says.length]; beep(600, .15); busy = false;
+    $('ballSay').textContent = says[n++ % says.length]; sfx('pop'); busy = false;
   };
 }
 
@@ -763,7 +753,7 @@ function reason(id, onPaper) {
   const setUp = () => { timers.forEach(clearTimeout); timers = []; all.forEach(d => { d.down = false; d.style.transitionDelay = '0s'; d.style.transform = ''; }); $('domSay').textContent = ''; };
   const knock = i => all.slice(i).filter(d => !d.down).forEach((d, k) => {
     d.down = true; d.style.transitionDelay = k * .085 + 's'; d.style.transform = `rotate(${d === all[9] ? 90 : 76}deg)`;
-    timers.push(setTimeout(() => { beep(300 + k * 70, .05); const n = all.filter(x => x.down).length; $('domSay').textContent = n === 10 ? 'All of them fell.' : `${n} fell, ${10 - n} left.`; }, k * 85 + 200));
+    timers.push(setTimeout(() => { sfx('knock', { r: 1.5, v: .8, gap: 0 }); const n = all.filter(x => x.down).length; $('domSay').textContent = n === 10 ? (sfx('claps'), 'All of them fell.') : `${n} fell, ${10 - n} left.`; }, k * 85 + 200));
   });
   for (let i = 0; i < 10; i++) { const d = el('button', { onclick: () => knock(i) }); d.setAttribute('aria-label', 'Domino ' + (i + 1)); all.push(d); $('dominoes').append(d); }
   $('setUp').onclick = setUp;
@@ -813,20 +803,20 @@ function reason(id, onPaper) {
     $('pDate').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     $('note').textContent = 'Nothing you type here is sent or saved.' + (no ? '' : ' Show this to whoever sent you the link.');
   };
-  $('yes').onclick = () => { decision = 'yes'; update(); rain(['$10', 'YES', 'THANK YOU'], 60); tune([523, 659, 784, 1047, 1319]); };
-  $('some').onclick = () => { decision = 'some'; update(); rain(['$1'], 15); tune([523, 659]); };
+  $('yes').onclick = () => { decision = 'yes'; update(); rain(['$10', 'YES', 'THANK YOU'], 60); sfx('bigyay'); };
+  $('some').onclick = () => { decision = 'some'; update(); rain(['$1'], 15); sfx('thanks'); };
   // The No button dodges three times, then gives up and works.
   function dodge(e) {
     if (dodges >= 3 || decision === 'no') return;
     if (e.type === 'pointerenter' && e.pointerType !== 'mouse') return;
-    dodges++; dodgedAt = Date.now(); beep(900 - dodges * 200);
+    dodges++; dodgedAt = Date.now(); sfx(['chuckle', 'laugh', 'laugh2'][(dodges - 1) % 3]);
     const b = $('no'), box = $('answers').getBoundingClientRect(), home = b.offsetLeft - $('answers').offsetLeft;
     const far = box.width - b.offsetWidth - home;
     b.style.transform = `translateX(${[far, far * .5, 0][dodges - 1]}px)`;
     $('noSay').textContent = ['oops', 'almost', "Ok fine you can click it."][dodges - 1];
   }
   $('no').onpointerenter = $('no').onpointerdown = dodge;
-  $('no').onclick = e => { if (e.detail && Date.now() - dodgedAt < 350) return; decision = 'no'; $('no').style.transform = ''; $('noSay').textContent = 'That\'s ok, thanks for looking.'; update(); tune([300, 200]); };
+  $('no').onclick = e => { if (e.detail && Date.now() - dodgedAt < 350) return; decision = 'no'; $('no').style.transform = ''; $('noSay').textContent = 'That\'s ok, thanks for looking.'; update(); sfx('aww'); };
   $('name').oninput = update;
 
   const pad = $('pad'), ctx = pad.getContext('2d');

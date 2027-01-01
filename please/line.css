@@ -1,38 +1,44 @@
 * { box-sizing: border-box; }
 html { background: #fff; color: #000; color-scheme: light; }
-body { margin: 0 auto; max-width: 36rem; min-height: 100vh; min-height: 100svh; padding: 1rem; display: flex; flex-direction: column; font: 1.0625rem/1.5 Arial, Helvetica, sans-serif; }
+body { margin: 0 auto; max-width: 46rem; min-height: 100vh; min-height: 100svh; padding: 1rem; display: flex; flex-direction: column; font: 1.35rem/1.45 Arial, Helvetica, sans-serif; }
 main { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem 0; }
-h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 1rem; font-weight: 700; }
+h1 { font-size: clamp(2.3rem, 9.5vw, 3.8rem); line-height: 1.1; margin: 0 0 1rem; font-weight: 700; }
 p { margin: 0 0 1.2rem; }
-button { font: 1.05rem Arial, Helvetica, sans-serif; color: #000; background: #fff; border: 1px solid #000; border-radius: 3px; padding: .5rem 1rem; min-height: 2.8rem; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+button { font: 1.35rem Arial, Helvetica, sans-serif; color: #000; background: #fff; border: 1px solid #000; border-radius: 3px; padding: .7rem 1.4rem; min-height: 3.6rem; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 button:hover { text-decoration: underline; }
 button[aria-pressed=true] { background: #000; color: #fff; }
 button:disabled { background: #fff; color: #000; border-style: dashed; cursor: default; }
 :focus-visible { outline: 1px solid #000; outline-offset: 4px; }
 a { color: #000; }
-footer { display: flex; justify-content: space-between; gap: 1rem; font-size: 1rem; }
-.bar { width: 100%; height: 1.5rem; border: 1px solid #000; margin: 0 0 1.2rem; }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1rem; }
+.bar { width: 100%; height: 2.4rem; border: 1px solid #000; margin: 0 0 1.2rem; }
 .bar div { height: 100%; width: 0; background: #000; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: 100%; max-width: 24rem; margin: 0 0 1.2rem; }
-.grid button { min-height: 5.5rem; padding: 0; font-size: 1.15rem; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: 100%; max-width: 34rem; margin: 0 0 1.2rem; }
+.grid button { min-height: 6.5rem; padding: 0; font-size: 1.5rem; }
 [hidden] { display: none !important; }
-.wrap { touch-action: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; width: 100%; max-width: 22rem; margin: 0 0 1.2rem; }
+.wrap { touch-action: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; width: 100%; max-width: 28rem; margin: 0 0 1.2rem; }
 .wrap button { min-height: 0; padding: 0; aspect-ratio: 1; border-radius: 50%;  }
 .wrap button:hover { background: #fff; }
 .wrap button:disabled { border-style: solid; background: #000; box-shadow: none; transform: scale(.72); }
-.coin { width: 10rem; height: 10rem; border: 1px solid #000; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1.4rem; margin: 0 0 1.2rem;  }
-.wheel { position: relative; width: 14rem; height: 14rem; padding: 0; border-width: 1px; border-radius: 50%; touch-action: none; cursor: grab; margin: 0 0 1.2rem; }
+.coin { width: 13rem; height: 13rem; border: 1px solid #000; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1.4rem; margin: 0 0 1.2rem;  }
+.wheel { position: relative; width: 17rem; height: 17rem; padding: 0; border-width: 1px; border-radius: 50%; touch-action: none; cursor: grab; margin: 0 0 1.2rem; }
 .wheel:hover { background: #fff; color: #000; }
 .wheel::before { content: ""; position: absolute; left: calc(50% - 1px); top: 2rem; height: calc(50% - 2rem); width: 2px; background: #000; }
 .wheel::after { content: ""; position: absolute; left: calc(50% - 1rem); top: .5rem; width: 2rem; height: 2rem; border-radius: 50%; background: #000; }
-.huge { font-size: 6rem; line-height: 1; font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
-.arena { position: relative; width: 100%; height: 18rem; border: 1px solid #000; margin: 0 0 1.2rem; overflow: hidden; }
+.huge { font-size: 9rem; line-height: 1; font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
+.arena { position: relative; width: 100%; height: 22rem; border: 1px solid #000; margin: 0 0 1.2rem; overflow: hidden; }
 .arena button { position: absolute; left: 0; top: 0; transition: transform .16s; }
 @media (max-height: 620px) {
-  body { padding: 1rem 1.25rem; font-size: 1.05rem; }
+  body { padding: .8rem 1.1rem; font-size: 1.15rem; }
   main { padding: .5rem 0; }
-  h1 { font-size: 1.4rem; margin-bottom: .6rem; }
-  .grid button { min-height: 4.2rem; }
+  h1 { font-size: 1.9rem; margin-bottom: .5rem; }
+  .grid { gap: .4rem; }
+  .coin { width: 9rem; height: 9rem; }
+  .arena { height: 17rem; }
+  .huge { font-size: 7rem; }
+  button { min-height: 3.1rem; padding: .5rem 1.1rem; }
+  .letters { height: 8rem; }
+  .grid button { min-height: 4.2rem; font-size: 1.25rem; }
   .wrap { max-width: 17rem; }
   .wheel { width: 11rem; height: 11rem; }
   .bar { height: 2.2rem; }
@@ -43,8 +49,8 @@ footer span:last-child { font-variant-numeric: tabular-nums; }
 .grid button.lit { background: #000; color: #fff; }
 .memory button:hover { background: #fff; color: #000; }
 .memory button.lit, .memory button.lit:hover { background: #000; }
-.letters { display: block; width: 100%; max-width: 30rem; height: 9rem; border: 1px solid #000; margin: 0 0 1.2rem; }
-input, textarea { font: 1.05rem Arial, Helvetica, sans-serif; color: #000; background: #fff; border: 1px solid #000; border-radius: 0; padding: .6rem .8rem; min-height: 3.2rem; width: 100%; max-width: 24rem; }
+.letters { display: block; width: 100%; height: 11rem; border: 1px solid #000; margin: 0 0 1.2rem; }
+input, textarea { font: 1.3rem Arial, Helvetica, sans-serif; color: #000; background: #fff; border: 1px solid #000; border-radius: 0; padding: .6rem .8rem; min-height: 3.2rem; width: 100%; max-width: 24rem; }
 form { width: 100%; margin: 0; }
 form label { display: block; margin: 0 0 1rem; }
 form label input { display: block; margin-top: .3rem; }
@@ -71,3 +77,4 @@ form label input { display: block; margin-top: .3rem; }
 form > input { margin-bottom: 1.4rem; }
 textarea { display: block; margin-top: .4rem; max-width: 30rem; line-height: 1.35; resize: vertical; }
 .note { margin: 1rem 0 0; font-weight: 700; scroll-margin: 1rem; }
+footer button { font-size: 1rem; min-height: 2.6rem; padding: .3rem .8rem; }
